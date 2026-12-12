@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/opt/pw-browsers/chromium-1248/chrome-linux64/chrome', headless: true, args:['--no-sandbox','--disable-dev-shm-usage'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 900 });
+await page.goto('http://127.0.0.1:3000/', { waitUntil: 'load', timeout: 60000 });
+await page.evaluate(async()=>{ for(let y=0;y<document.body.scrollHeight;y+=400){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,60));} });
+await new Promise(r=>setTimeout(r,2000));
+await page.evaluate(()=>window.scrollTo(0,0));
+await new Promise(r=>setTimeout(r,800));
+await page.screenshot({path:'/vercel/sandbox/repo/test-artifacts/v3/qa-hw-home-1440.png', fullPage:true});
+const h = await page.evaluate(()=>({h:document.body.scrollHeight, hero: document.getElementById('hero').offsetHeight}));
+console.log(h);
+await browser.close();

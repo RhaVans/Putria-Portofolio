@@ -92,6 +92,7 @@ const themeColor = theme === 'paper' ? '#F7F3E3' : '#191939';
   <body data-page={page} data-theme={theme}>
     <a class="skip-link" href="#main">{strings.a11y.skip}</a>
     <SkyLayer />
+    <slot name="overlay" />
     <TopNav />
     <main id="main" tabindex="-1">
       <slot />

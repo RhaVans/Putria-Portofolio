@@ -39,7 +39,7 @@ export default function initHow(el: HTMLElement, page: PageMotion): void {
     },
   );
 
-  gsap.set(lines, { opacity: 0.2, x: 0 });
+  gsap.set(lines, { opacity: 0.4, x: 0 });
   gsap.set(progress ?? [], { scaleX: 0 });
 
   let active = -1;
@@ -48,7 +48,7 @@ export default function initHow(el: HTMLElement, page: PageMotion): void {
     active = index;
     lines.forEach((line, i) => {
       gsap.to(line, {
-        opacity: i === index ? 1 : i < index ? 0.4 : 0.18,
+        opacity: i === index ? 1 : 0.4,
         x: i === index ? 10 : 0,
         duration: 0.45,
         ease: 'power2.out',

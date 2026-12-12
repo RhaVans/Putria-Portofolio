@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-12T13:57:51.021Z",
+  "timestamp": "2026-12-12T15:39:05.638Z",
   "metrics": {
-    "fcpMs": 1160,
-    "lcpMs": 1236,
+    "fcpMs": 136,
+    "lcpMs": 152,
     "cls": 0,
-    "domContentLoadedMs": 129,
-    "loadTimeMs": 215,
-    "scriptDurationMs": 139,
-    "layoutDurationMs": 32
+    "domContentLoadedMs": 137,
+    "loadTimeMs": 226,
+    "scriptDurationMs": 163,
+    "layoutDurationMs": 15
   },
   "budgets": {
     "lcpTarget": "<= 2.5s (2500ms)",
