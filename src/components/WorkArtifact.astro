@@ -1,0 +1,193 @@
+---
+interface Props {
+  slot: 'ledger' | 'bloom' | 'spread' | 'runofshow';
+  label: string;
+}
+
+const { slot, label } = Astro.props;
+---
+
+<div class={`artifact artifact--${slot}`} role="img" aria-label={label}>
+  {
+    slot === 'ledger' && (
+      <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g data-art-layer stroke="var(--art-line)" stroke-width="1">
+          <path d="M148 64v372M262 64v372" />
+          <path d="M40 64h320" stroke="var(--art-strong)" />
+          <path d="M40 96h320" />
+          <path d="M40 432h320" stroke="var(--art-strong)" />
+        </g>
+        <g data-art-layer fill="var(--art-strong)">
+          <rect x="40" y="46" width="46" height="6" rx="3" />
+          <rect x="148" y="46" width="52" height="6" rx="3" />
+          <rect x="262" y="46" width="58" height="6" rx="3" />
+        </g>
+        <g data-art-layer fill="var(--art-line)">
+          <rect x="40" y="132" width="74" height="7" rx="3.5" />
+          <rect x="148" y="132" width="52" height="7" rx="3.5" />
+          <rect x="262" y="132" width="88" height="7" rx="3.5" />
+
+          <rect x="40" y="186" width="92" height="7" rx="3.5" />
+          <rect x="148" y="186" width="72" height="7" rx="3.5" />
+          <rect x="262" y="186" width="64" height="7" rx="3.5" />
+
+          <rect x="40" y="240" width="58" height="7" rx="3.5" />
+          <rect x="148" y="240" width="46" height="7" rx="3.5" />
+          <rect x="262" y="240" width="96" height="7" rx="3.5" />
+
+          <rect x="40" y="294" width="86" height="7" rx="3.5" />
+          <rect x="148" y="294" width="64" height="7" rx="3.5" />
+          <rect x="262" y="294" width="52" height="7" rx="3.5" />
+
+          <rect x="40" y="348" width="66" height="7" rx="3.5" />
+          <rect x="148" y="348" width="42" height="7" rx="3.5" />
+          <rect x="262" y="348" width="78" height="7" rx="3.5" />
+        </g>
+        <g data-art-layer stroke="var(--art-accent)" stroke-width="1.5">
+          <path d="M40 400h272" />
+          <circle cx="316" cy="400" r="5" fill="var(--art-accent)" stroke="none" />
+        </g>
+        <circle cx="316" cy="400" r="12" stroke="var(--art-accent)" stroke-opacity="0.35" />
+      </svg>
+    )
+  }
+  {
+    slot === 'bloom' && (
+      <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g data-art-layer stroke="var(--art-line)" stroke-width="1.2">
+          <circle cx="96" cy="356" r="212" />
+          <circle cx="96" cy="356" r="176" stroke="var(--art-strong)" />
+          <circle cx="96" cy="356" r="144" stroke="var(--art-accent)" stroke-opacity="0.5" />
+          <circle cx="96" cy="356" r="110" stroke="var(--art-warm)" stroke-opacity="0.45" />
+          <circle cx="96" cy="356" r="76" />
+        </g>
+        <g data-art-layer fill="var(--art-strong)">
+          <ellipse cx="176" cy="266" rx="5" ry="9" transform="rotate(32 176 266)" />
+          <ellipse cx="214" cy="330" rx="5" ry="9" transform="rotate(-12 214 330)" />
+          <ellipse cx="150" cy="392" rx="5" ry="9" transform="rotate(58 150 392)" />
+          <ellipse cx="96" cy="306" rx="5" ry="9" transform="rotate(-6 96 306)" />
+          <ellipse cx="252" cy="270" rx="4" ry="8" transform="rotate(20 252 270)" />
+        </g>
+        <g data-art-layer stroke="var(--art-line)" stroke-width="1">
+          <path d="M330 92v300" stroke="var(--art-strong)" />
+          <path d="M318 140h24M318 184h24M318 228h24M318 272h24" />
+        </g>
+        <g data-art-layer fill="var(--art-line)">
+          <rect x="330" y="92" width="34" height="5" rx="2.5" />
+          <rect x="330" y="356" width="22" height="5" rx="2.5" />
+        </g>
+        <path d="M292 420c18 8 38 8 56 0" stroke="var(--art-accent)" stroke-width="1.2" />
+      </svg>
+    )
+  }
+  {
+    slot === 'spread' && (
+      <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g data-art-layer transform="rotate(-4 200 250)">
+          <rect x="34" y="86" width="164" height="330" rx="3" stroke="var(--art-strong)" />
+          <rect x="202" y="86" width="164" height="330" rx="3" stroke="var(--art-line)" />
+          <path d="M200 86v330" stroke="var(--art-strong)" />
+          <g data-art-layer fill="var(--art-strong)">
+            <rect x="56" y="112" width="86" height="10" rx="3" />
+            <rect x="56" y="132" width="58" height="10" rx="3" />
+          </g>
+          <g data-art-layer fill="var(--art-line)">
+            <rect x="56" y="170" width="120" height="5" rx="2.5" />
+            <rect x="56" y="188" width="120" height="5" rx="2.5" />
+            <rect x="56" y="206" width="104" height="5" rx="2.5" />
+            <rect x="56" y="224" width="120" height="5" rx="2.5" />
+            <rect x="56" y="242" width="88" height="5" rx="2.5" />
+            <rect x="56" y="278" width="120" height="5" rx="2.5" />
+            <rect x="56" y="296" width="112" height="5" rx="2.5" />
+            <rect x="56" y="314" width="120" height="5" rx="2.5" />
+            <rect x="56" y="332" width="76" height="5" rx="2.5" />
+
+            <rect x="222" y="112" width="120" height="5" rx="2.5" />
+            <rect x="222" y="130" width="104" height="5" rx="2.5" />
+            <rect x="222" y="148" width="120" height="5" rx="2.5" />
+            <rect x="222" y="166" width="92" height="5" rx="2.5" />
+            <rect x="222" y="184" width="112" height="5" rx="2.5" />
+            <rect x="222" y="202" width="120" height="5" rx="2.5" />
+            <rect x="222" y="220" width="72" height="5" rx="2.5" />
+            <rect x="222" y="256" width="120" height="5" rx="2.5" />
+            <rect x="222" y="274" width="98" height="5" rx="2.5" />
+            <rect x="222" y="292" width="120" height="5" rx="2.5" />
+            <rect x="222" y="310" width="86" height="5" rx="2.5" />
+          </g>
+          <g data-art-layer stroke="var(--art-accent)" stroke-width="1.4">
+            <path d="M222 366h86" />
+            <path d="M300 358l10 16M310 358l-10 16" stroke-linecap="round" />
+          </g>
+          <circle cx="222" cy="388" r="3" fill="var(--art-accent)" />
+        </g>
+      </svg>
+    )
+  }
+  {
+    slot === 'runofshow' && (
+      <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g data-art-layer stroke="var(--art-line)" stroke-width="1">
+          <path d="M84 70v360" stroke="var(--art-strong)" />
+          <path d="M84 112h44M84 202h44M84 292h44M84 382h44" />
+          <path d="M140 70h230M140 430h230" />
+        </g>
+        <g data-art-layer fill="var(--art-line)">
+          <rect x="40" y="106" width="32" height="5" rx="2.5" />
+          <rect x="40" y="196" width="32" height="5" rx="2.5" />
+          <rect x="40" y="286" width="32" height="5" rx="2.5" />
+          <rect x="40" y="376" width="32" height="5" rx="2.5" />
+        </g>
+        <g data-art-layer fill="var(--art-line)" opacity="0.6">
+          <rect x="140" y="96" width="96" height="34" rx="8" />
+          <rect x="250" y="96" width="120" height="34" rx="8" />
+          <rect x="140" y="146" width="140" height="34" rx="8" />
+          <rect x="294" y="146" width="76" height="34" rx="8" />
+          <rect x="140" y="196" width="70" height="34" rx="8" />
+          <rect x="224" y="196" width="146" height="34" rx="8" />
+          <rect x="140" y="246" width="118" height="34" rx="8" />
+          <rect x="272" y="246" width="98" height="34" rx="8" />
+          <rect x="140" y="296" width="86" height="34" rx="8" />
+          <rect x="238" y="296" width="132" height="34" rx="8" />
+          <rect x="140" y="346" width="150" height="34" rx="8" />
+        </g>
+        <rect x="140" y="246" width="118" height="34" rx="8" fill="var(--art-accent)" fill-opacity="0.18" stroke="var(--art-accent)" stroke-opacity="0.55" />
+        <g data-art-layer fill="var(--art-strong)">
+          <rect x="152" y="259" width="52" height="6" rx="3" />
+          <rect x="250" y="259" width="34" height="6" rx="3" fill-opacity="0.6" />
+        </g>
+        <circle cx="84" cy="246" r="5" fill="var(--art-accent)" />
+      </svg>
+    )
+  }
+</div>
+
+<style>
+  .artifact {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(90% 80% at 30% 10%, rgb(27 58 104 / 0.55), transparent 62%),
+      radial-gradient(70% 60% at 84% 92%, rgb(111 184 230 / 0.08), transparent 60%),
+      var(--night-900);
+    --art-line: rgb(247 243 227 / 0.2);
+    --art-strong: rgb(247 243 227 / 0.48);
+    --art-accent: rgb(111 184 230 / 0.62);
+    --art-warm: rgb(242 225 153 / 0.55);
+    transition: transform 600ms var(--ease-ios);
+  }
+
+  .artifact svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .artifact::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 50% at 50% 0%, rgb(242 225 153 / 0.05), transparent 70%);
+    pointer-events: none;
+  }
+</style>

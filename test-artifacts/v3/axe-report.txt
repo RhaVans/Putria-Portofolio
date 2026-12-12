@@ -1,0 +1,14 @@
+=== AXE ACCESSIBILITY AUDIT (§9) ===
+
+┌─────────┬─────────────────────────────────────┬────────┬────────────┬───────────────────┬─────────────────────────────┐
+│ (index) │ route                               │ passes │ violations │ criticalOrSerious │ status                      │
+├─────────┼─────────────────────────────────────┼────────┼────────────┼───────────────────┼─────────────────────────────┤
+│ 0       │ '/'                                 │ 16     │ 0          │ 0                 │ 'PASS (0 critical/serious)' │
+│ 1       │ '/about'                            │ 24     │ 0          │ 0                 │ 'PASS (0 critical/serious)' │
+│ 2       │ '/work'                             │ 23     │ 0          │ 0                 │ 'PASS (0 critical/serious)' │
+│ 3       │ '/work/leadership-camp-coordinator' │ 22     │ 0          │ 0                 │ 'PASS (0 critical/serious)' │
+│ 4       │ '/contact'                          │ 17     │ 0          │ 0                 │ 'PASS (0 critical/serious)' │
+│ 5       │ '/404'                              │ 15     │ 0          │ 0                 │ 'PASS (0 critical/serious)' │
+└─────────┴─────────────────────────────────────┴────────┴────────────┴───────────────────┴─────────────────────────────┘
+
+Total Critical & Serious Accessibility Violations: 0 (Target: 0) -> PASS

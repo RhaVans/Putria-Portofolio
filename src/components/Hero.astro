@@ -1,278 +1,378 @@
 ---
 import strings from '../content/strings.en.json';
+
+const arrow = 'M5 12h14M13 6l6 6-6 6';
 ---
-<section class="hero-chapter" id="hero">
-  <div class="content-shell hero-inner">
-    <!-- Text Column -->
-    <div class="hero-content">
-      <h1 class="hero-h1 hero-title">
-        <span class="hero-name-part">Putria</span>
-        <span class="hero-name-part">Octavianty</span>
-      </h1>
-      
-      <p class="hero-role text-body">{strings.hero.role}</p>
-      
-      <div class="hero-actions">
-        <a href="#work" class="btn-primary">
-          <span>{strings.hero.viewWork}</span>
-        </a>
-        <a href="/cv.pdf" download="Putria_Octavianty_CV.pdf" class="btn-glass glass">
-          <span>{strings.hero.downloadCv}</span>
-        </a>
+
+<section class="hero" id="hero" data-chapter="hero" data-theme="night">
+  <div class="hero__viewport">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-hero-item style="opacity:0">{strings.hero.eyebrow}</p>
+
+        <h1 class="hero__title" data-hero-title>
+          <span class="hero__line">Putria</span>
+          <span class="hero__line">Octavianty</span>
+        </h1>
+
+        <p class="hero__role" data-hero-item style="opacity:0">{strings.hero.role}</p>
+
+        <div class="hero__actions" data-hero-item style="opacity:0">
+          <a class="btn btn--primary" href="/work/">
+            {strings.hero.viewWork}
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={arrow}></path>
+            </svg>
+          </a>
+          <a class="btn btn--secondary" href="/cv.pdf" download>{strings.hero.downloadCv}</a>
+        </div>
+
+        <p class="hero__chip chip glass" data-hero-item style="opacity:0">
+          <span class="chip__dot" aria-hidden="true"></span>
+          {strings.hero.chip}
+        </p>
+      </div>
+
+      <div class="hero__stage" data-hero-stage>
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__disc" data-hero-disc aria-hidden="true"></div>
+        <picture class="hero__picture">
+          <source
+            type="image/avif"
+            srcset="/images/portrait-480.avif 480w, /images/portrait-800.avif 800w, /images/portrait-1200.avif 1200w"
+            sizes="(max-width: 767px) 74vw, 44vw"
+          />
+          <source
+            type="image/webp"
+            srcset="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w, /images/portrait-1200.webp 1200w"
+            sizes="(max-width: 767px) 74vw, 44vw"
+          />
+          <img
+            class="hero__portrait"
+            data-hero-portrait
+            src="/images/portrait-800.webp"
+            alt={strings.hero.altPortrait}
+            width="800"
+            height="768"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
       </div>
     </div>
 
-    <!-- Portrait Stage (Never overlaps text, §6.1) -->
-    <div class="hero-portrait-stage">
-      <!-- Glow & Silhouette Separation behind head & shoulders -->
-      <div class="portrait-glow" aria-hidden="true"></div>
-
-      <!-- Restrained Crescent Moon Arc -->
-      <svg class="crescent-arc" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <path
-          d="M 100 16 A 84 84 0 0 1 184 100 A 84 84 0 0 1 100 184 A 74 74 0 0 0 100 16 Z"
-          fill="none"
-          stroke="url(#crescentGrad)"
-          stroke-width="1.5"
-          stroke-linecap="round"
-        />
-        <defs>
-          <linearGradient id="crescentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#F2E199" stop-opacity="0.8" />
-            <stop offset="100%" stop-color="#ECB44D" stop-opacity="0.3" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      <!-- Subject Cut-out Picture Element -->
-      <picture class="portrait-picture">
-        <source
-          srcset="/images/portrait-1200.avif 1200w, /images/portrait-800.avif 800w, /images/portrait-480.avif 480w"
-          sizes="(max-width: 767px) 75vw, (max-width: 1200px) 440px, 540px"
-          type="image/avif"
-        />
-        <source
-          srcset="/images/portrait-1200.webp 1200w, /images/portrait-800.webp 800w, /images/portrait-480.webp 480w"
-          sizes="(max-width: 767px) 75vw, (max-width: 1200px) 440px, 540px"
-          type="image/webp"
-        />
-        <img
-          src="/images/portrait-480.png"
-          alt={strings.hero.altPortrait}
-          width="480"
-          height="461"
-          fetchpriority="high"
-          class="portrait-img"
-        />
-      </picture>
+    <div class="hero__cue" data-hero-item style="opacity:0" aria-hidden="true">
+      <span>{strings.hero.scrollCue}</span>
+      <span class="hero__cue-line"></span>
     </div>
+
+    <div class="hero__moon" data-moon aria-hidden="true"></div>
   </div>
 </section>
 
+<noscript>
+  <style>
+    .hero [style*="opacity:0"] { opacity: 1 !important; }
+  </style>
+</noscript>
+
 <style>
-  .hero-chapter {
+  .hero {
     position: relative;
+    z-index: 1;
+    height: 220svh;
+    background: transparent;
+  }
+
+  .hero__viewport {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: calc(84px + env(safe-area-inset-top)) var(--gutter) 28px;
+    overflow: clip;
+    isolation: isolate;
+    transition: background-color 220ms linear;
+  }
+
+  .hero--sealed .hero__viewport {
+    background: var(--paper-50);
+  }
+
+  .hero--sealed .hero__grid,
+  .hero--sealed .hero__glow {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .hero__grid {
     width: 100%;
-    min-height: calc(100svh - 96px);
-    display: flex;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(16px, 3vw, 48px);
     align-items: center;
-    padding-top: var(--space-6);
-    padding-bottom: 0;
-    overflow: hidden;
   }
 
-  @media (min-width: 1024px) {
-    .hero-chapter {
-      min-height: calc(100svh - 100px);
-      padding-top: var(--space-8);
-    }
-  }
-
-  .hero-inner {
+  .hero__copy {
+    position: relative;
+    z-index: 4;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: inherit;
-    gap: var(--space-5);
+    align-items: flex-start;
+    gap: clamp(14px, 2.2vh, 22px);
+    padding-block: 12px;
   }
 
-  @media (min-width: 1024px) {
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: var(--space-8);
-    }
-  }
-
-  /* Content Column */
-  .hero-content {
+  .hero__title {
+    font-size: clamp(3.25rem, 7.2vw, 6.75rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: var(--ink-1);
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    z-index: 2;
+    gap: 2px;
   }
 
-  .hero-title {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero-name-part {
+  .hero__line {
     display: block;
-    word-break: normal;
   }
 
-  .hero-role {
-    font-size: clamp(1.0625rem, 2vw, 1.25rem);
-    color: var(--text-2);
-    max-width: 44ch;
+  .hero__role {
+    font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+    line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 26ch;
   }
 
-  .hero-actions {
+  .hero__actions {
     display: flex;
     flex-wrap: wrap;
+    gap: 10px;
     align-items: center;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
   }
 
-  /* Portrait Stage (§5.4, §6.1) */
-  .hero-portrait-stage {
+  .hero__chip {
+    color: var(--text-1);
+  }
+
+  .hero__stage {
     position: relative;
+    z-index: 3;
+    align-self: stretch;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;    min-height: 0;
+    padding-bottom: 6px;
+  }
+
+  .hero__glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(46vw, 560px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -48%);
+    background: radial-gradient(circle, rgb(27 58 104 / 0.75) 0%, rgb(27 58 104 / 0.18) 45%, transparent 68%);
+    filter: blur(10px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero__disc {
+    position: absolute;
+    left: 50%;
+    top: 7%;
+    width: clamp(300px, 33vw, 470px);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 34% 28%, #FBF7EA 0%, var(--paper-50) 55%, #EDE6CE 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(242 225 153 / 0.45),
+      0 0 90px rgb(27 58 104 / 0.55),
+      0 24px 90px rgb(8 8 28 / 0.45);
+    z-index: 1;
+  }
+
+  .hero__picture {
+    position: relative;
+    z-index: 3;
+    height: 100%;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    width: 100%;
-    max-width: 360px;
-    margin-inline: auto;
-    z-index: 1;
-    overflow: visible;
+    margin-top: -4%;
   }
 
-  @media (min-width: 1024px) {
-    .hero-portrait-stage {
-      max-width: 520px;
-      height: 100%;
-      max-height: 80vh;
-      margin-inline: 0;
-      justify-self: end;
-    }
-  }
-
-  /* Glow & separation behind black scarf */
-  .portrait-glow {
-    position: absolute;
-    top: 15%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(236, 180, 77, 0.35) 0%, rgba(111, 184, 230, 0.16) 45%, transparent 70%);
-    filter: blur(28px);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  @media (min-width: 1024px) {
-    .portrait-glow {
-      width: 340px;
-      height: 340px;
-      top: 10%;
-      filter: blur(40px);
-    }
-  }
-
-  .crescent-arc {
-    position: absolute;
-    top: 8%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 210px;
-    height: 210px;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.85;
-  }
-
-  @media (min-width: 1024px) {
-    .crescent-arc {
-      width: 300px;
-      height: 300px;
-      top: 6%;
-    }
-  }
-
-  .portrait-picture {
-    position: relative;
-    display: block;
-    width: 100%;
-    z-index: 1;
-  }
-
-  .portrait-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 52vh;
+  .hero__portrait {
+    height: 100%;
+    width: auto;
+    max-width: none;
     object-fit: contain;
     object-position: bottom center;
+    transform-origin: 50% 100%;
+    filter:
+      drop-shadow(0 1px 0 rgb(15 15 38 / 0.35))
+      drop-shadow(0 26px 48px rgb(8 8 28 / 0.55));
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
-  @media (min-width: 1024px) {
-    .portrait-img {
-      max-height: 75vh;
+  .hero__cue {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    max-width: var(--container-max);
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero__cue-line {
+    display: block;
+    width: 44px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ink-3), transparent);
+  }
+
+  .hero__moon {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background:
+      radial-gradient(circle at 40% 30%, #FBF7EA 0%, var(--paper-50) 60%, #EFE8D2 100%);
+    clip-path: circle(0px at 50% 50%);
+    pointer-events: none;
+    will-change: clip-path;
+  }
+
+  html.reduced .hero {
+    height: 100svh;
+  }
+
+  html.reduced .hero__moon {
+    display: none;
+  }
+
+  html.reduced .hero__viewport {
+    position: relative;
+  }
+
+  @media (max-width: 1023px) {
+    .hero {
+      height: 190svh;
+    }
+
+    .hero__viewport {
+      padding: calc(74px + env(safe-area-inset-top)) var(--gutter) calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .hero__grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .hero__copy {
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .hero__title {
+      font-size: clamp(2.75rem, 13.4vw, 3.75rem);
+      line-height: 0.9;
+    }
+
+    .hero__role {
+      font-size: 1rem;
+      max-width: 30ch;
+    }
+
+    .hero__actions {
+      margin-top: 2px;
+    }
+
+    .hero__actions .btn {
+      min-height: 44px;
+      padding: 10px 20px;
+      font-size: 0.875rem;
+    }
+
+    .hero__chip {
+      font-size: 0.8125rem;
+      min-height: 32px;
+      padding: 6px 13px;
+    }
+
+    .hero__stage {
+      align-self: end;
+      align-items: flex-end;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 800 / 768;
+      max-height: 52svh;
+      min-height: 0;
+      padding-bottom: 0;
+    }
+
+    .hero__disc {
+      width: min(74vw, 320px);
+      top: 2%;
+    }
+
+    .hero__picture {
+      margin-top: 0;
+      height: 100%;
+      width: 100%;
+      max-height: none;
+    }
+
+    .hero__portrait {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+    }
+
+    .hero__cue {
+      display: none;
+    }
+
+    .hero__glow {
+      width: 90vw;
+      top: 60%;
     }
   }
 
-  /* One-time hero entrance animation per session (§8) */
-  html:not([data-hero-entered="true"]) .hero-title {
-    animation: hero-fade-rise 700ms var(--ease-ios) both;
-  }
-
-  html:not([data-hero-entered="true"]) .hero-role {
-    animation: hero-fade-rise 700ms var(--ease-ios) 80ms both;
-  }
-
-  html:not([data-hero-entered="true"]) .hero-actions {
-    animation: hero-fade-rise 700ms var(--ease-ios) 160ms both;
-  }
-
-  html:not([data-hero-entered="true"]) .hero-portrait-stage {
-    animation: portrait-fade-scale 850ms var(--ease-ios) both;
-  }
-
-  @keyframes hero-fade-rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
+  @media (max-width: 380px) {
+    .hero__title {
+      font-size: 2.55rem;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+
+    .hero__stage {
+      min-height: 170px;
     }
   }
 
-  @keyframes portrait-fade-scale {
-    from {
-      opacity: 0;
-      transform: scale(0.98);
+  @media (max-height: 620px) and (min-width: 768px) {
+    .hero__viewport {
+      padding-top: 78px;
     }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-title,
-    .hero-role,
-    .hero-actions,
-    .hero-portrait-stage {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
+    .hero__title {
+      font-size: clamp(2.75rem, 5.4vw, 4.5rem);
     }
   }
 </style>

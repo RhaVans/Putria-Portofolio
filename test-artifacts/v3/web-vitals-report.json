@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-12T13:57:51.021Z",
+  "metrics": {
+    "fcpMs": 1160,
+    "lcpMs": 1236,
+    "cls": 0,
+    "domContentLoadedMs": 129,
+    "loadTimeMs": 215,
+    "scriptDurationMs": 139,
+    "layoutDurationMs": 32
+  },
+  "budgets": {
+    "lcpTarget": "<= 2.5s (2500ms)",
+    "clsTarget": "<= 0.05",
+    "tbtTarget": "<= 150ms"
+  },
+  "status": {
+    "lcpPass": true,
+    "clsPass": true,
+    "fcpPass": true
+  }
+}

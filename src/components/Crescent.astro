@@ -1,0 +1,41 @@
+---
+interface Props {
+  size?: number;
+  className?: string;
+}
+
+const { size = 180, className = '' } = Astro.props;
+---
+
+<div class={`crescent ${className}`} style={`--crescent-size:${size}px`} aria-hidden="true">
+  <span class="crescent__disc"></span>
+</div>
+
+<style>
+  .crescent {
+    width: var(--crescent-size);
+    aspect-ratio: 1;
+    position: relative;
+    pointer-events: none;
+    filter: drop-shadow(0 0 24px rgb(242 225 153 / 0.16));
+  }
+
+  .crescent__disc {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 38% 34%, #FCF8EC, var(--paper-50) 62%, #E9E2C9 100%);
+    -webkit-mask-image: radial-gradient(
+      circle at calc(50% + var(--crescent-offset, 20%)) calc(50% - var(--crescent-tilt, 4%)),
+      transparent 0 55%,
+      #000 56%
+    );
+    mask-image: radial-gradient(
+      circle at calc(50% + var(--crescent-offset, 20%)) calc(50% - var(--crescent-tilt, 4%)),
+      transparent 0 55%,
+      #000 56%
+    );
+    transition: --crescent-offset 200ms linear;
+  }
+</style>

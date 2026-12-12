@@ -1,0 +1,233 @@
+---
+import strings from '../content/strings.en.json';
+---
+
+<section class="how" data-chapter="how" data-theme="paper" data-sky-block id="how">
+  <div class="how__viewport">
+    <div class="how__panel night-card" data-how-panel>
+      <div class="how__inner">
+        <div class="how__head">
+          <p class="eyebrow">{strings.howIWork.label}</p>
+          <p class="how__lead" data-how-lead>{strings.howIWork.leadIn}</p>
+        </div>
+        <ol class="how__lines">
+          {
+            strings.howIWork.lines.map((line, index) => (
+              <li class="how__line" data-how-line style={`--i:${index}`}>
+                <span class="how__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="how__text">{line}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="how__foot">
+        <span class="how__count" aria-hidden="true"><span data-how-current>01</span><span class="how__slash">/</span>04</span>
+        <div class="how__progress" aria-hidden="true">
+          <span class="how__progress-fill" data-how-progress></span>
+        </div>
+        <span class="how__note">{strings.howIWork.label}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how {
+    position: relative;
+    z-index: 1;
+    height: 400svh;
+    background: var(--paper-50);
+    color: #191939;
+  }
+
+  .how__viewport {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+  }
+
+  .how__panel {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(24px, 4vw, 56px);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    background:
+      radial-gradient(90% 70% at 88% 6%, rgb(27 58 104 / 0.55), transparent 60%),
+      radial-gradient(70% 60% at 4% 96%, rgb(111 184 230 / 0.08), transparent 62%),
+      var(--night-900);
+  }
+
+  .how__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 6vw, 88px);
+    align-content: center;
+    flex: 1;
+    align-items: center;
+    padding-block: clamp(16px, 6vh, 64px);
+  }
+
+  .how__head {
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 34ch;
+  }
+
+  .how__lead {
+    font-size: clamp(1.25rem, 2.4vw, 1.875rem);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--text-1);
+  }
+
+  .how__lines {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 1.8vh, 20px);
+  }
+
+  .how__line {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(12px, 1.6vw, 22px);
+    font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--text-1);
+    opacity: 0.2;
+    will-change: opacity, transform;
+  }
+
+  .how__num {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--sky-400);
+    font-variant-numeric: tabular-nums;
+    transform: translateY(-0.5em);
+    flex: none;
+  }
+
+  .how__foot {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--text-3);
+    font-size: 0.8125rem;
+  }
+
+  .how__count {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    color: var(--text-2);
+    min-width: 46px;
+  }
+
+  .how__slash {
+    opacity: 0.4;
+    margin-inline: 2px;
+  }
+
+  .how__progress {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: rgb(247 243 227 / 0.14);
+    overflow: hidden;
+  }
+
+  .how__progress-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--sky-400), var(--starlight-200));
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .how__note {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+  }
+
+  html.reduced .how {
+    height: auto;
+    padding-block: var(--section-pad-mobile);
+  }
+
+  html.reduced .how__viewport {
+    position: relative;
+    height: auto;
+    padding-inline: 24px;
+  }
+
+  html.reduced .how__panel {
+    position: relative;
+    inset: auto;
+    border-radius: var(--radius-panel);
+    gap: 32px;
+  }
+
+  html.reduced .how__line {
+    opacity: 1;
+  }
+
+  html.reduced .how__foot {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .how__inner {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-content: start;
+      padding-top: 8px;
+    }
+
+    .how__head {
+      gap: 12px;
+    }
+
+    .how__lines {
+      gap: 14px;
+    }
+
+    .how__line {
+      font-size: clamp(1.5rem, 6.4vw, 2rem);
+    }
+
+    .how__panel {
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      padding: 24px 20px;
+    }
+
+    .how__note {
+      display: none;
+    }
+  }
+
+  @media (max-height: 640px) {
+    .how__lead {
+      font-size: 1.125rem;
+    }
+
+    .how__line {
+      font-size: 1.5rem;
+    }
+  }
+</style>

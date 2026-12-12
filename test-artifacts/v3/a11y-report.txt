@@ -1,0 +1,7 @@
+Route /: 0 violations (0 critical/serious)
+Route /about: 0 violations (0 critical/serious)
+Route /work: 0 violations (0 critical/serious)
+Route /contact: 0 violations (0 critical/serious)
+Route /work/leadership-camp-coordinator: 0 violations (0 critical/serious)
+
+PASS: Zero axe-core accessibility violations across all routes!

@@ -1,0 +1,17 @@
+Lighthouse test server listening on port 3464
+Measuring Core Web Vitals via Puppeteer on mobile viewport (390x844)...
+
+==================================================
+       IN-BROWSER CORE WEB VITALS AUDIT (§8)     
+==================================================
+FCP (First Contentful Paint):    128 ms  (<= 1800 ms) -> PASS
+LCP (Largest Contentful Paint):  144 ms  (<= 2500 ms) -> PASS
+CLS (Cumulative Layout Shift):   0.0000      (<= 0.05)    -> PASS
+DOM Content Loaded:              120 ms
+Page Load Complete:              208 ms
+Total Script Duration:           146 ms
+Total Layout Duration:           15 ms
+Total Style Recalc Duration:     37 ms
+==================================================
+
+Saved Web Vitals audit to test-artifacts/v3/web-vitals-report.json

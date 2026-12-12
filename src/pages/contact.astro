@@ -1,127 +1,218 @@
 ---
 import Base from '../layouts/Base.astro';
-import Footer from '../components/Footer.astro';
+import Crescent from '../components/Crescent.astro';
 import site from '../content/site.json';
 import strings from '../content/strings.en.json';
 ---
+
 <Base
-  title={`Contact — ${site.name}`}
-  description={`Get in touch with ${site.name}. Email is the best way to connect.`}
+  page="contact"
+  theme="night"
+  title="Contact — Putria Octavianty"
+  description="Email Putria Octavianty in Kebumen, Indonesia, about event coordination, editorial work or a student project."
 >
-  <div class="contact-page content-shell">
-    <div class="contact-content">
-      <h1 class="section-h2">{strings.contact.heading}</h1>
-      <p class="text-body contact-line">{strings.contact.line}</p>
+  <section class="contact" data-chapter="contact" data-theme="night">
+    <div class="shell contact__inner">
+      <p class="eyebrow" data-reveal="fade">{strings.contact.eyebrow}</p>
 
-      <a href={`mailto:${site.email}`} class="contact-email-link">
-        {site.email}
-      </a>
+      <h1 class="contact__title" data-contact-title>{strings.contact.heading}</h1>
 
-      <div class="contact-actions">
-        <a href={`mailto:${site.email}`} class="btn-primary">
-          <span>{strings.contact.emailPutria}</span>
+      <p class="contact__line" data-reveal="up">{strings.contact.line}</p>
+
+      <div class="contact__actions" data-reveal="up">
+        <a class="btn btn--primary" href={`mailto:${site.email}`}>
+          {strings.contact.emailPutria}
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
         </a>
-        <button type="button" class="btn-glass glass page-copy-btn" data-email={site.email}>
-          <span class="page-copy-label">{strings.contact.copyEmail}</span>
+
+        <button
+          class="btn btn--secondary copy"
+          type="button"
+          data-copy-email={site.email}
+          data-copied-label={strings.contact.copied}
+        >
+          <span class="copy__label" data-copy-label>{strings.contact.copyEmail}</span>
+          <svg class="copy__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
+            <path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2.5 2.5 0 0 0-2.5 2.5V13A2.5 2.5 0 0 0 6 15.5"></path>
+          </svg>
+          <svg class="copy__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 12.5 4.5 4.5L19 7"></path>
+          </svg>
         </button>
-        <a href="/cv.pdf" download="Putria_Octavianty_CV.pdf" class="btn-glass glass">
-          <span>{strings.contact.downloadCv}</span>
-        </a>
-      </div>
-    </div>
-  </div>
 
-  <Footer />
+        <a class="btn btn--secondary" href="/cv.pdf" download>{strings.contact.downloadCv}</a>
+      </div>
+
+      <div class="contact__meta" data-reveal="fade">
+        <span>{strings.contact.based}</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+
+      <Crescent className="contact__crescent" size={280} />
+    </div>
+
+    <div class="contact__drift" data-contact-drift data-text="Thank you." aria-hidden="true"></div>
+  </section>
 </Base>
 
 <style>
-  .contact-page {
-    padding-top: var(--space-7);
-    padding-bottom: var(--space-8);
-    display: flex;
-    align-items: center;
-    min-height: calc(100svh - 180px);
-  }
-
-  @media (min-width: 768px) {
-    .contact-page {
-      padding-top: var(--space-9);
-      min-height: calc(100svh - 220px);
-    }
-  }
-
-  .contact-content {
+  .contact {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    max-width: 760px;
+    justify-content: center;
+    padding-block: calc(120px + env(safe-area-inset-top)) 0;
+    overflow: clip;
   }
 
-  @media (min-width: 1024px) {
-    .contact-content {
-      gap: var(--space-5);
-    }
+  .contact__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(16px, 2.4vh, 24px);
+    width: 100%;
   }
 
-  .contact-line {
-    color: var(--text-2);
-  }
-
-  .contact-email-link {
-    display: inline-block;
-    font-size: clamp(1.5rem, 4.5vw, 2.75rem);
+  .contact__title {
+    font-size: clamp(3.5rem, 12vw, 9rem);
     font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--sky-400);
-    text-decoration: none;
-    word-break: break-all;
-    margin-block: var(--space-3);
-    transition: color var(--duration-press) var(--ease-ios);
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    color: var(--ink-1);
+    max-width: 11ch;
   }
 
-  .contact-email-link:hover {
-    color: var(--text-1);
+  .contact__line {
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    color: var(--ink-2);
+    max-width: 32ch;
   }
 
-  .contact-actions {
+  .contact__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .copy {
+    gap: 8px;
+  }
+
+  .copy__icon,
+  .copy__check {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .copy__check {
+    display: none;
+  }
+
+  .copy.is-copied {
+    color: var(--night-950);
+    background: var(--starlight-200);
+    border-color: transparent;
+  }
+
+  .copy.is-copied .copy__icon {
+    display: none;
+  }
+
+  .copy.is-copied .copy__check {
+    display: block;
+  }
+
+  .contact__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: clamp(24px, 6vh, 56px);
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    width: min(100%, 620px);
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+
+  .contact__meta a {
+    display: inline-block;
+    padding-block: 4px;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid rgb(247 243 227 / 0.22);
+  }
+
+  .contact__meta a:hover {
+    color: var(--ink-1);
+  }
+
+  .contact :global(.contact__crescent) {
+    position: absolute;
+    top: -6%;
+    right: clamp(-40px, 2vw, 40px);
+    z-index: -1;
+    opacity: 0.9;
+  }
+
+  .contact__drift {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    font-size: clamp(5rem, 19vw, 16rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.78;
+    color: rgb(247 243 227 / 0.055);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    padding-top: clamp(32px, 8vh, 64px);
+    will-change: transform;
+  }
+
+  .contact__drift::before {
+    content: attr(data-text);
+  }
+
+  @media (max-width: 767px) {
+    .contact {
+      min-height: auto;
+      padding-top: calc(110px + env(safe-area-inset-top));
+      padding-bottom: 0;
+    }
+
+    .contact__title {
+      font-size: clamp(3.25rem, 16vw, 5rem);
+    }
+
+    .contact__actions {
+      width: 100%;
+    }
+
+    .contact__actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .contact :global(.contact__crescent) {
+      width: 170px;
+      top: -30px;
+      right: -46px;
+      opacity: 0.6;
+    }
+
+    .contact__drift {
+      font-size: 26vw;
+      margin-top: 56px;
+    }
   }
 </style>
-
-<script>
-  import { copyToClipboard } from '../scripts/clipboard';
-
-  function setupPageCopy() {
-    const copyBtns = document.querySelectorAll<HTMLButtonElement>('.page-copy-btn');
-    copyBtns.forEach((btn) => {
-      if (btn.dataset.copyBound === 'true') return;
-      btn.dataset.copyBound = 'true';
-
-      btn.addEventListener('click', async () => {
-        const email = btn.getAttribute('data-email');
-        const label = btn.querySelector<HTMLElement>('.page-copy-label');
-        if (!email || !label) return;
-
-        const success = await copyToClipboard(email);
-        const original = label.textContent || 'Copy email';
-
-        if (success) {
-          label.textContent = 'Copied to clipboard!';
-        } else {
-          label.textContent = email;
-        }
-
-        setTimeout(() => {
-          label.textContent = original;
-        }, 2200);
-      });
-    });
-  }
-
-  setupPageCopy();
-  document.addEventListener('astro:page-load', setupPageCopy);
-</script>

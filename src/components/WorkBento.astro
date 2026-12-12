@@ -1,0 +1,383 @@
+---
+import experience from '../content/experience.json';
+import strings from '../content/strings.en.json';
+import WorkArtifact from './WorkArtifact.astro';
+
+interface Props {
+  allLink?: boolean;
+  heading?: boolean;
+}
+
+const { allLink = true, heading = true } = Astro.props;
+
+const items = [...experience].sort((a, b) => a.order - b.order);
+const years = [...new Set(items.map((item) => item.year))];
+const groups = years.map((year) => ({
+  year,
+  items: items.filter((item) => item.year === year),
+}));
+
+const spanFor = (count: number, index: number): number => {
+  if (count === 1) return 12;
+  if (count === 3) return [7, 5, 12][index] ?? 12;
+  if (count === 2) return [7, 5][index] ?? 12;
+  return index % 3 === 0 ? 7 : 5;
+};
+---
+
+<section class="chapter chapter--paper work" id="work" data-chapter="work" data-theme="paper" data-sky-block>
+  <div class="shell">
+    {
+      heading && (
+        <header class="work__head">
+          <div>
+            <h2 class="work__title" data-reveal="up">
+              {strings.work.heading}
+            </h2>
+            <p class="work__intro" data-reveal="up">
+              {strings.work.intro}
+            </p>
+          </div>
+          {allLink && (
+            <a class="work__all" href="/work/" data-reveal="fade">
+              {strings.work.allWork}
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          )}
+        </header>
+      )
+    }
+
+    <div class="work__groups">
+      {
+        groups.map((group) => (
+          <div class="work__group">
+            <h3 class="work__year" data-reveal="fade">
+              {group.year}
+            </h3>
+            <ul class="work__grid">
+              {group.items.map((item, index) => {
+                const span = spanFor(group.items.length, index);
+                return (
+                  <li class="work__cell" style={`--span:${span}`}>
+                    <article class={`work-card${span === 12 ? ' work-card--wide' : ''}`}>
+                      <a class="work-card__link" href={`/work/${item.slug}/`}>
+                        <div
+                          class="work-card__art"
+                          data-work-art
+                          transition:name={`work-art-${item.slug}`}
+                        >
+                          <WorkArtifact
+                            slot={item.artifact as 'ledger' | 'bloom' | 'spread' | 'runofshow'}
+                            label={`${item.role}, ${item.organization}`}
+                          />
+                          <span class="work-card__corners" aria-hidden="true"></span>
+                        </div>
+                        <div class="work-card__body">
+                          <div class="work-card__text">
+                            <h4
+                              class="work-card__title"
+                              transition:name={`work-title-${item.slug}`}
+                            >
+                              {item.role}
+                            </h4>
+                            <p class="work-card__org">{item.organization}</p>
+                            <p class="work-card__meta">
+                              {item.period}
+                            </p>
+                          </div>
+                          <span class="work-card__go" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M7 17 17 7M9 7h8v8"></path>
+                            </svg>
+                          </span>
+                          <span class="sr-only">{strings.work.viewProject}</span>
+                        </div>
+                      </a>
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    position: relative;
+    z-index: 1;
+    background: var(--paper-50);
+    color: #191939;
+    padding-block: clamp(80px, 13vh, 150px);
+    scroll-margin-top: 80px;
+  }
+
+  .work__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(32px, 6vh, 64px);
+  }
+
+  .work__title {
+    font-size: var(--fs-display-xl);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: #191939;
+  }
+
+  .work__intro {
+    margin-top: 14px;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    color: rgb(25 25 57 / 0.64);
+    max-width: 36ch;
+  }
+
+  .work__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #191939;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 1px solid rgb(25 25 57 / 0.25);
+  }
+
+  .work__all:hover {
+    border-color: #191939;
+  }
+
+  .work__groups {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vh, 56px);
+  }
+
+  .work__group {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: clamp(16px, 2.5vw, 36px);
+    padding-top: clamp(20px, 3vh, 32px);
+    border-top: 1px solid rgb(25 25 57 / 0.14);
+  }
+
+  .work__year {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: rgb(25 25 57 / 0.72);
+    font-variant-numeric: tabular-nums;
+    padding-top: 6px;
+  }
+
+  .work__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+  }
+
+  .work__cell {
+    grid-column: span var(--span);
+    min-width: 0;
+  }
+
+  .work-card {
+    height: 100%;
+  }
+
+  .work-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .work-card__art {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgb(25 25 57 / 0.08);
+    transform: translateZ(0);
+    transition: transform 600ms var(--ease-ios), box-shadow 400ms var(--ease-standard);
+  }
+
+  .work-card__art::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    background: radial-gradient(
+      42% 38% at var(--mx, 50%) var(--my, 18%),
+      rgb(242 225 153 / 0.16),
+      rgb(111 184 230 / 0.07) 40%,
+      transparent 66%
+    );
+    opacity: 0;
+    transition: opacity 400ms var(--ease-standard);
+    pointer-events: none;
+  }
+
+  .work-card__corners {
+    position: absolute;
+    inset: 10px;
+    z-index: 3;
+    border-radius: calc(var(--radius-card) - 10px);
+    border: 1px solid rgb(247 243 227 / 0.16);
+    clip-path: polygon(0 0, 26px 0, 26px 1px, calc(100% - 26px) 1px, calc(100% - 26px) 0, 100% 0, 100% 26px, calc(100% - 1px) 26px, calc(100% - 1px) calc(100% - 26px), 100% calc(100% - 26px), 100% 100%, calc(100% - 26px) 100%, calc(100% - 26px) calc(100% - 1px), 26px calc(100% - 1px), 26px 100%, 0 100%, 0 calc(100% - 26px), 1px calc(100% - 26px), 1px 26px, 0 26px);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .work-card__body {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 2px 4px 0;
+  }
+
+  .work-card__title {
+    font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #191939;
+  }
+
+  .work-card__org {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    color: rgb(25 25 57 / 0.66);
+    line-height: 1.4;
+    max-width: 42ch;
+  }
+
+  .work-card__meta {
+    margin-top: 8px;
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    color: rgb(25 25 57 / 0.72);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-card__go {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid rgb(25 25 57 / 0.16);
+    color: #191939;
+    transition:
+      background-color var(--duration-hover) var(--ease-standard),
+      color var(--duration-hover) var(--ease-standard),
+      transform 400ms var(--ease-ios);
+  }
+
+  .work-card__go svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .work-card__link:hover .work-card__art,
+  .work-card__link:focus-visible .work-card__art {
+    transform: translateY(-4px);
+    box-shadow: inset 0 0 0 1px rgb(25 25 57 / 0.12), 0 22px 48px rgb(25 25 57 / 0.14);
+  }
+
+  .work-card__link:hover .work-card__art::before {
+    opacity: 1;
+  }
+
+  .work-card__link:hover .work-card__go {
+    background: #191939;
+    color: var(--paper-50);
+    transform: rotate(0deg) scale(1.04);
+  }
+
+  .work-card__link:hover .icon-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Wide variation: artifact left, words right */
+  .work-card--wide .work-card__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    align-items: center;
+    gap: clamp(18px, 3vw, 36px);
+  }
+
+  .work-card--wide .work-card__art {
+    aspect-ratio: 16 / 10;
+  }
+
+  .work-card--wide .work-card__body {
+    padding: 0;
+  }
+
+  .work-card--wide .work-card__title {
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  }
+
+  .work-card--wide .work-card__org {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .work__group {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .work__year {
+      padding-top: 0;
+    }
+
+    .work-card--wide .work-card__link {
+      grid-template-columns: 1fr;
+    }
+
+    .work-card--wide .work-card__art {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .work__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .work__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .work__cell {
+      grid-column: 1 / -1;
+    }
+
+    .work-card__art {
+      aspect-ratio: 5 / 4;
+    }
+
+    .work__title {
+      font-size: clamp(3rem, 17vw, 4.5rem);
+    }
+  }
+</style>

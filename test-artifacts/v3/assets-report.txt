@@ -1,0 +1,19 @@
+=== ASSET SIZE & TRANSFER BUDGET AUDIT (§8) ===
+
+JS: Base.astro_astro_type_script_index_0_lang.B8xCormk.js — 160.9 KB (gzip: 60.2 KB)
+JS: ClientRouter.astro_astro_type_script_index_0_lang.CDGfc0hd.js — 15.0 KB (gzip: 5.2 KB)
+
+Total Initial JS (gzip): 65.3 KB (Budget: <= 90 KB) -> PASS
+CSS: _slug_.Do0-45Zs.css — 4.1 KB (gzip: 1.1 KB)
+CSS: about.CCWx5Hgb.css — 6.1 KB (gzip: 1.6 KB)
+CSS: about.CRntMYHn.css — 16.3 KB (gzip: 4.2 KB)
+CSS: index.B7oQjoxU.css — 12.0 KB (gzip: 3.0 KB)
+CSS: index.ineIx8al.css — 5.6 KB (gzip: 1.5 KB)
+Total Initial CSS (gzip): 11.4 KB (Budget: <= 30 KB) -> PASS
+Font: inter-variable-latin.woff2 — 71.2 KB
+Total Fonts: 71.2 KB (Budget: <= 120 KB) -> PASS
+
+Hero Image 480w (AVIF): 26.4 KB (Budget: <= 90 KB) -> PASS
+Hero Image 480w (WebP): 24.3 KB (Budget: <= 90 KB) -> PASS
+
+Estimated First-Load Transfer (Home, Slow 4G): 182.2 KB (Budget: <= 500 KB) -> PASS

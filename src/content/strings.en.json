@@ -1,27 +1,53 @@
 {
+  "meta": {
+    "title": "Putria Octavianty — Event coordinator, editor and student leader.",
+    "description": "Portfolio of Putria Octavianty, from Kebumen, Indonesia: event coordination, editorial work, a student organization treasury, and an organic product project."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainLabel": "Main content"
+  },
   "nav": {
     "home": "Home",
     "about": "About",
     "work": "Work",
-    "contact": "Contact"
+    "contact": "Contact",
+    "label": "Primary navigation"
   },
   "hero": {
     "name": "Putria Octavianty",
+    "eyebrow": "Portfolio — 2026",
     "role": "Event coordinator, editor and student leader.",
     "caption": "Kebumen, Indonesia",
+    "chip": "Kebumen, Indonesia · Class of 2026",
     "viewWork": "View work",
     "downloadCv": "Download CV",
+    "scrollCue": "Scroll",
     "altPortrait": "Portrait of Putria Octavianty"
+  },
+  "overture": {
+    "greeting": "Putria Octavianty",
+    "role": "Event coordinator, editor and student leader.",
+    "enter": "Enter",
+    "skip": "Skip the intro"
+  },
+  "statement": {
+    "more": "More about me"
   },
   "work": {
     "heading": "Work",
+    "intro": "Four projects, grouped by year.",
     "allWork": "All work",
+    "viewProject": "View project",
     "backToWork": "Back to work",
     "roleLabel": "Role",
     "orgLabel": "Organization",
-    "datesLabel": "Dates"
+    "datesLabel": "Dates",
+    "detailAbout": "What I did",
+    "next": "Next project"
   },
   "howIWork": {
+    "label": "How I work",
     "leadIn": "On the Leadership Camp, it came down to four things.",
     "lines": [
       "Plan the schedule.",
@@ -32,6 +58,8 @@
   },
   "about": {
     "heading": "About",
+    "eyebrow": "About",
+    "intro": "Event coordinator, editor and student leader.",
     "bio": "I'm Putria, from Kebumen. At SMA Muhammadiyah Gombong I coordinated a leadership camp, edited a science textbook, led a team developing shampoo from watermelon rind waste, and served as treasurer of a student organization. My skills are public speaking and editing.",
     "skillsLabel": "Skills",
     "skillsValue": "Public speaking, Editing",
@@ -40,22 +68,35 @@
     "educationLabel": "Education",
     "educationValue": "SMA Muhammadiyah Gombong, 2023–2026, natural sciences and mathematics",
     "locationLabel": "Location",
-    "locationValue": "Kebumen, Indonesia"
+    "locationValue": "Kebumen, Indonesia",
+    "nowLabel": "Now",
+    "nowValue": "Finishing SMA Muhammadiyah Gombong, open to event and editorial work.",
+    "altPortrait": "Putria Octavianty, photographed at home in Kebumen"
   },
   "contact": {
     "heading": "Say hello.",
+    "eyebrow": "Contact",
     "line": "Email is the best way to reach me.",
     "email": "pramestiputria03@gmail.com",
     "emailPutria": "Email Putria",
     "copyEmail": "Copy email",
-    "copied": "Copied to clipboard!",
-    "downloadCv": "Download CV"
+    "copied": "Copied",
+    "downloadCv": "Download CV",
+    "based": "Based in Kebumen, Indonesia."
+  },
+  "outro": {
+    "heading": "Thank you.",
+    "line": "Let's make something happen.",
+    "sayHello": "Say hello",
+    "backToTop": "Back to top"
   },
   "footer": {
-    "copyright": "© 2026 Putria Octavianty."
+    "copyright": "© 2026 Putria Octavianty.",
+    "location": "Kebumen, Indonesia"
   },
   "notFound": {
     "heading": "This page doesn't exist.",
+    "line": "The link may be old, or the page moved.",
     "backHome": "Go home"
   }
 }

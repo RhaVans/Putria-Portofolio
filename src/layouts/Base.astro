@@ -1,130 +1,106 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import AmbientBackground from '../components/AmbientBackground.astro';
+import '../styles/global.css';
+import SkyLayer from '../components/SkyLayer.astro';
 import TopNav from '../components/TopNav.astro';
 import TabBar from '../components/TabBar.astro';
-import site from '../content/site.json';
-import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import strings from '../content/strings.en.json';
 
 interface Props {
   title?: string;
   description?: string;
+  page: 'home' | 'about' | 'work' | 'detail' | 'contact' | 'notfound';
+  theme?: 'night' | 'paper';
+  preloadPortrait?: boolean;
 }
 
 const {
-  title = `${site.name} — ${site.tagline}`,
-  description = `Portfolio of ${site.name}, ${site.tagline} Based in ${site.location}.`
+  title = strings.meta.title,
+  description = strings.meta.description,
+  page,
+  theme = 'night',
+  preloadPortrait = false,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://putria.dev');
-const currentPath = Astro.url.pathname;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://putria.dev').href;
+const ogImage = new URL('/images/og-image.png', canonical).href;
+const themeColor = theme === 'paper' ? '#F7F3E3' : '#191939';
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#191939" />
-  <meta name="color-scheme" content="dark" />
-  
-  <!-- Launch Gate (§10): Noindex until Putria approves -->
-  <meta name="robots" content="noindex, nofollow" />
 
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={canonicalURL} />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content={canonicalURL} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:site_name" content={site.name} />
-  <meta property="og:image" content="/images/og-image.png" />
-
-  <!-- Self-hosted Inter Variable Font preload (§5.2) -->
-  <link rel="preload" href="/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
-
-  <!-- Favicon Monogram -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-  <!-- Minimal Person Schema (§11) -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": site.name,
-    "jobTitle": site.tagline,
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Kebumen",
-      "addressCountry": "ID"
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link
+      rel="preload"
+      href="/fonts/inter-variable-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {
+      preloadPortrait && (
+        <link
+          rel="preload"
+          as="image"
+          href="/images/portrait-800.webp"
+          imagesrcset="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w"
+          imagesizes="(max-width: 767px) 70vw, 40vw"
+        />
+      )
     }
-  })} />
-
-  <ClientRouter />
-</head>
-<body>
-  <!-- Skip Link for Accessibility (§9) -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Ambient Depth Stack (§5.2) -->
-  <AmbientBackground />
-
-  <!-- Desktop Top Capsule Nav (§7) -->
-  <TopNav currentPath={currentPath} />
-
-  <!-- Content Canvas -->
-  <main id="main-content" class="main-wrapper">
-    <slot />
-  </main>
-
-  <!-- Mobile Floating Tab Bar (§7) -->
-  <TabBar currentPath={currentPath} />
-
-  <!-- Screen reader route change announcer (§6, §9) -->
-  <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-
-  <style is:global>
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border-width: 0;
-    }
-
-    .main-wrapper {
-      position: relative;
-      z-index: 10;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 96px; /* Space for mobile floating tab bar */
-    }
-
-    @media (min-width: 768px) {
-      .main-wrapper {
-        padding-top: 88px; /* Space for desktop top nav */
-        padding-bottom: 40px;
-      }
-    }
-  </style>
-
-  <script>
-    import { initTransitions } from '../scripts/transitions';
-    import { initLenis } from '../scripts/lenis';
-    import { initMotion } from '../scripts/motion';
-
-    initTransitions();
-
-    document.addEventListener('astro:page-load', () => {
-      initLenis();
-      initMotion();
-    });
-  </script>
-</body>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove('no-js');
+        d.classList.add('js');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('reduced');
+        }
+        try {
+          if (location.pathname === '/' && sessionStorage.getItem('po-intro') === 'seen') {
+            d.classList.add('no-overture');
+          }
+        } catch (error) {}
+        d.style.setProperty('--vt-x', '50%');
+        d.style.setProperty('--vt-y', '40%');
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body data-page={page} data-theme={theme}>
+    <a class="skip-link" href="#main">{strings.a11y.skip}</a>
+    <SkyLayer />
+    <TopNav />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <TabBar />
+    <Footer />
+    <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <script>
+      import '../motion/index';
+    </script>
+  </body>
 </html>

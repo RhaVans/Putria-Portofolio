@@ -1,22 +1,33 @@
 :root {
-  /* Starry Night Palette Tokens v2 (§5.1) */
+  /* Starry Night Palette Tokens (§5.1) */
   --night-950: #0F0F26;
   --night-900: #191939; /* Page base, theme-color */
   --night-700: #1B3A68; /* Glass tint, subtle glow source */
-  --sky-400: #6FB8E6;   /* Secondary accent: links, cool glow */
-  --moon-400: #ECB44D;  /* The ONE primary action token per viewport, active indicator */
+  --sky-400: #6FB8E6;   /* Links and cool accent, Night only */
+  --moon-400: #ECB44D;  /* The ONE primary action per viewport */
   --starlight-200: #F2E199; /* Rare micro-specular hairline highlight only */
 
-  /* Text & Contrast Tokens (§5.1) */
-  --text-1: #F7F3E3;                    /* 15.2:1 on 900 - Headlines & key titles */
-  --text-2: rgb(247 243 227 / 0.72);    /* 8.4:1 on 900 - Body & descriptions */
-  --text-3: rgb(247 243 227 / 0.52);    /* 5.0:1 on 900 - Captions >= 14px */
-  --hairline: rgb(247 243 227 / 0.12);  /* Row dividers */
+  /* Paper theme canvas (§7.1) */
+  --paper-50: #F7F3E3;
+  --paper-100: #F1EBd6;
 
-  /* Typography: Single Family (Inter Variable, §5.2) */
+  /* Text & Contrast Tokens — Night defaults (§7.1) */
+  --text-1: #F7F3E3;                    /* 15.2:1 on 900 */
+  --text-2: rgb(247 243 227 / 0.72);    /* 8.4:1 on 900 */
+  --text-3: rgb(247 243 227 / 0.52);    /* 5.0:1 on 900 */
+  --hairline: rgb(247 243 227 / 0.12);
+
+  /* Typography: Single Family (Inter Variable) */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Spacing Scale (§5.3): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 */
+  /* Display scale (§7.2) */
+  --fs-display-xl: clamp(3.25rem, 15vw, 9.5rem);
+  --fs-display-lg: clamp(1.875rem, 5.6vw, 4rem);
+  --fs-h1: clamp(2.5rem, 11vw, 6.5rem);
+  --fs-h2: clamp(2rem, 6.5vw, 3.5rem);
+  --fs-h3: clamp(1.375rem, 2.5vw, 1.75rem);
+
+  /* Spacing Scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -31,27 +42,41 @@
   /* Layout */
   --gutter: clamp(20px, 5vw, 48px);
   --container-max: 1120px;
-  --section-pad-mobile: 88px;
-  --section-pad-desktop: 140px;
+  --section-pad-mobile: 96px;
+  --section-pad-desktop: 160px;
+  --chapter-pad: 96px;
 
-  /* Radii (§5.3): Concentric */
+  /* Radii: concentric (§7.2) */
   --radius-capsule: 9999px;
+  --radius-card: 32px;
+  --radius-panel: 48px;
   --radius-list: 28px;
   --radius-sheet: 20px;
 
-  /* Motion Tokens (§5.6) */
+  /* Motion Tokens (§8.2) */
   --ease-ios: cubic-bezier(.32, .72, 0, 1);
   --ease-standard: cubic-bezier(.4, 0, .2, 1);
   --duration-press: 120ms;
-  --duration-reveal: 480ms;
-  --duration-page: 240ms;
+  --duration-hover: 220ms;
+  --duration-reveal: 900ms;
+  --duration-chapter: 1200ms;
+  --duration-page: 750ms;
 
-  /* Glass Blur v2 (§5.5) */
+  /* Glass Blur (§5.5) */
   --glass-blur: 24px;
+  --nav-h: 64px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --chapter-pad: var(--section-pad-desktop);
+    --radius-card: 32px;
+  }
 }
 
 @media (max-width: 767px) {
   :root {
     --glass-blur: 16px;
+    --radius-card: 24px;
   }
 }

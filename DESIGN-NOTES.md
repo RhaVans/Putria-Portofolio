@@ -95,3 +95,27 @@ Apple-grade refinement replacing template tells with calm, content-led precision
 | Floating sparkle stars | Decorative visual noise carrying zero information. | Deleted completely. Pure astronomical radial depth and clear silhouette glow only. |
 | Mobile top bar collision | Covered hero portrait on mobile devices. | Removed top bar on mobile; clean floating bottom capsule tab bar only. |
 | Multiple yellow buttons | Accent color diluted across multiple blocks. | Exactly one Crescent Moon primary action button per viewport. |
+
+---
+
+# v3 (PRD rebuild, M0–M6)
+
+The site was rebuilt as v3 against the PRD: Astro 5 static output, GSAP + ScrollTrigger chapters, Lenis on pointer devices, a WebGL sky shader, and two themes (paper for reading, night for the hero and closing chapters). The v2 notes above are kept for history; the site is no longer the v2 layout.
+
+## Deviations from the brief, and why
+
+| Decision | Why |
+| --- | --- |
+| Word-by-word reveals dim by **colour** (`#696776` on paper, `#9a98ad` on night), not opacity | Dimming to `opacity: .2` gave 1.4:1 for unread text; axe flagged it as serious. Colour dimming keeps the effect and passes 4.5:1. |
+| Outro crescent moved clear of the email and back-to-top, and hidden below 768 px | It sat behind the email in the same paper tint, so half the address was invisible. On phones there is no empty corner left once the tab bar and meta row are in place. |
+| The outro paints its own gradient (`#191939` → `#1b1b3c`) instead of staying transparent | With a transparent section the sky canvas showed through only above the section, and that sliver read as a hard black band at maximum scroll. |
+| Sky shader clamps its output to `--night-950` (`col = max(col, deep)`) | Guarantees the canvas can never paint pure black, whatever the scroll uniforms do. |
+| Outro glow rebuilt without `filter: blur()` and without `transparent` stops | `transparent` interpolates through transparent black; with the blur it rendered as a dark disc with a blue fringe and visible rings on mobile. |
+| Text on paper raised to ink alpha `.64`–`.72` | Anything at `.52`–`.60` measured 3.2–4.4:1 on `#f7f3e3`; `.72` measures 6.4:1. |
+| `SplitText` runs with `aria: 'none'` | `aria-label` on a `<p>` is a prohibited attribute (axe serious); the split spans keep reading order intact. |
+| Detail cover is 21:9 from 1024 px up | A 4:3 cover pushed the title below the fold on laptops; 21:9 crops a little of the artifact's side columns. |
+| Hero portrait bleeds past the stage on desktop | Matches the reference composition (portrait in front of the disc); on ≤1023 px it is contained so the face stays visible. |
+
+## Evidence from the last run
+
+`test-artifacts/v3/` holds `axe-report.txt`, `a11y-report.txt`, `overflow-report.txt`, `contrast-report.txt`, `privacy-report.txt`, `assets-report.txt`, `lighthouse-report.txt`, `responsive-report.txt`, plus screenshots of every route plus `reduced-motion-*.png` and `no-js-*.png`.

@@ -1,0 +1,1 @@
+PASS: Zero horizontal overflows detected from 320px to 1440px across all routes.

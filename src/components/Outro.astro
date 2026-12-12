@@ -1,0 +1,177 @@
+---
+import strings from '../content/strings.en.json';
+import site from '../content/site.json';
+import Crescent from './Crescent.astro';
+---
+
+<section class="outro" data-chapter="outro" data-theme="night" id="outro">
+  <div class="outro__glow" aria-hidden="true"></div>
+  <div class="shell outro__inner">
+    <p class="eyebrow outro__eyebrow" data-reveal="fade">{strings.contact.eyebrow}</p>
+
+    <h2 class="outro__title" data-outro-title>{strings.outro.heading}</h2>
+
+    <div class="outro__row">
+      <p class="outro__line" data-reveal="up">{strings.outro.line}</p>
+      <div class="outro__actions" data-reveal="up">
+        <a class="btn btn--primary" href="/contact/">{strings.outro.sayHello}</a>
+        <a class="outro__email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+
+    <div class="outro__meta">
+      <span>{strings.footer.location}</span>
+      <button class="outro__top" type="button" data-to-top>
+        {strings.outro.backToTop}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5M6 11l6-6 6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <Crescent className="outro__crescent" size={230} />
+</section>
+
+<style>
+  .outro {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: clip;
+    padding-block: clamp(80px, 12vh, 140px);
+    background: linear-gradient(180deg, #191939 0%, #191939 46%, #1b1b3c 100%);
+  }
+
+  .outro__glow {
+    position: absolute;
+    right: -12%;
+    bottom: -18%;
+    width: min(80vw, 780px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, rgb(27 58 104 / 0.42) 0%, rgb(27 58 104 / 0.33) 22%, rgb(27 58 104 / 0.22) 42%, rgb(27 58 104 / 0.12) 60%, rgb(27 58 104 / 0.05) 78%, rgb(27 58 104 / 0) 100%);
+    pointer-events: none;
+  }
+
+  .outro__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 3vh, 28px);
+    width: 100%;
+  }
+
+  .outro__eyebrow {
+    color: var(--ink-3);
+  }
+
+  .outro__title {
+    font-size: clamp(4rem, 16.5vw, 14rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 0.86;
+    color: var(--ink-1);
+    white-space: nowrap;
+    margin-left: -0.04em;
+    will-change: transform;
+  }
+
+  .outro__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 22px;
+    margin-top: clamp(8px, 2vh, 20px);
+  }
+
+  .outro__line {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    letter-spacing: -0.015em;
+    color: var(--ink-2);
+    max-width: 24ch;
+  }
+
+  .outro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .outro__email {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid rgb(247 243 227 / 0.24);
+    padding-bottom: 2px;
+  }
+
+  .outro__email:hover {
+    color: var(--ink-1);
+    border-color: var(--ink-1);
+  }
+
+  .outro__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: clamp(28px, 7vh, 72px);
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  .outro__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+
+  .outro__top svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .outro__top:hover {
+    color: var(--ink-1);
+  }
+
+  .outro :global(.outro__crescent) {
+    position: absolute;
+    right: clamp(-88px, -5vw, -56px);
+    bottom: clamp(8px, 2vh, 24px);
+    opacity: 1;
+    z-index: -1;
+  }
+
+  @media (max-width: 767px) {
+    .outro {
+      min-height: auto;
+      padding-block: 96px;
+    }
+
+    .outro__title {
+      font-size: clamp(3.5rem, 20vw, 6rem);
+    }
+
+    .outro :global(.outro__crescent) {
+      display: none;
+    }
+
+    .outro__email {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+</style>

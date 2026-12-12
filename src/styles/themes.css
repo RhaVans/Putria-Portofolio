@@ -1,0 +1,47 @@
+/* Two themes, both derived from the Starry Night tokens (§7.1).
+   A section opts in with data-theme="night|paper"; body carries the route default. */
+
+[data-theme="night"] {
+  --canvas: var(--night-900);
+  --canvas-deep: var(--night-950);
+  --ink-1: var(--text-1);
+  --ink-2: var(--text-2);
+  --ink-3: var(--text-3);
+  --line: var(--hairline);
+  --link: var(--sky-400);
+  --focus: var(--sky-400);
+  --card: rgb(247 243 227 / 0.05);
+  --card-strong: rgb(247 243 227 / 0.08);
+  --selection-bg: var(--moon-400);
+  --selection-ink: var(--night-950);
+  --word-dim: #9a98ad;
+  color-scheme: dark;
+}
+
+[data-theme="paper"] {
+  --canvas: var(--paper-50);
+  --canvas-deep: var(--paper-100);
+  --ink-1: #191939;
+  --ink-2: rgb(25 25 57 / 0.76);
+  --ink-3: rgb(25 25 57 / 0.64);
+  --line: rgb(25 25 57 / 0.12);
+  --link: var(--night-700);
+  --focus: var(--night-700);
+  --card: rgb(25 25 57 / 0.045);
+  --card-strong: rgb(25 25 57 / 0.07);
+  --selection-bg: var(--night-700);
+  --selection-ink: var(--paper-50);
+  --word-dim: #696776;
+  color-scheme: light;
+}
+
+/* Night card inside a Paper page (§7.1, §9.3) */
+[data-theme="paper"] .night-card {
+  --ink-1: var(--text-1);
+  --ink-2: var(--text-2);
+  --ink-3: var(--text-3);
+  --line: var(--hairline);
+  --link: var(--sky-400);
+  color: var(--ink-1);
+  background: var(--night-900);
+}

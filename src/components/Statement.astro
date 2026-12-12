@@ -1,0 +1,82 @@
+---
+import strings from '../content/strings.en.json';
+
+const arrow = 'M5 12h14M13 6l6 6-6 6';
+---
+
+<section
+  class="chapter chapter--paper statement"
+  id="statement"
+  data-chapter="statement"
+  data-theme="paper"
+  data-sky-block
+>
+  <div class="shell statement__inner">
+    <p class="eyebrow statement__eyebrow">{strings.about.eyebrow}</p>
+    <p class="statement__bio" data-statement-text>{strings.about.bio}</p>
+    <a class="statement__more" href="/about/">
+      {strings.statement.more}
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d={arrow}></path>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .statement {
+    position: relative;
+    z-index: 1;
+    background: var(--paper-50);
+    padding-block: clamp(112px, 16vh, 190px);
+  }
+
+  .statement__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(22px, 3.4vh, 36px);
+  }
+
+  .statement__eyebrow {
+    color: rgb(25 25 57 / 0.72);
+  }
+
+  .statement__bio {
+    font-size: clamp(1.65rem, 3.9vw, 3.15rem);
+    line-height: 1.2;
+    letter-spacing: -0.028em;
+    font-weight: 500;
+    color: #191939;
+    max-width: 33ch;
+    text-wrap: pretty;
+  }
+
+  .statement__bio :global(.split-word) {
+    opacity: 0.16;
+  }
+
+  .statement__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #191939;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(25 25 57 / 0.28);
+    padding-bottom: 2px;
+  }
+
+  .statement__more:hover {
+    border-color: #191939;
+  }
+
+  @media (max-width: 767px) {
+    .statement__bio {
+      font-size: clamp(1.5rem, 6.4vw, 2rem);
+      max-width: none;
+    }
+  }
+</style>

@@ -1,18 +1,13 @@
 [
   {
-    "id": "ipm-treasurer",
-    "slug": "general-treasurer-ipm",
-    "role": "General Treasurer",
-    "organization": "Ikatan Pelajar Muhammadiyah Gombong",
-    "period": "Oct 2024 – Nov 2025",
-    "description": "I managed the organization's finances, tracked expenses and budgets, and prepared financial reports."
-  },
-  {
     "id": "watermelon-shampoo",
     "slug": "organic-shampoo-project",
     "role": "Project Leader",
     "organization": "Organic watermelon rind shampoo",
     "period": "Mar – Apr 2025",
+    "year": "2025",
+    "order": 1,
+    "artifact": "bloom",
     "description": "I wrote the project proposal and worked with my team to develop an organic shampoo from watermelon rind waste."
   },
   {
@@ -21,7 +16,21 @@
     "role": "Editorial Team Member",
     "organization": "Junior high school science textbook",
     "period": "Jan – Feb 2025",
+    "year": "2025",
+    "order": 2,
+    "artifact": "spread",
     "description": "I drafted science learning materials, organized the content, and refined the page layout."
+  },
+  {
+    "id": "ipm-treasurer",
+    "slug": "general-treasurer-ipm",
+    "role": "General Treasurer",
+    "organization": "Ikatan Pelajar Muhammadiyah Gombong",
+    "period": "Oct 2024 – Nov 2025",
+    "year": "2024",
+    "order": 3,
+    "artifact": "ledger",
+    "description": "I managed the organization's finances, tracked expenses and budgets, and prepared financial reports."
   },
   {
     "id": "leadership-camp",
@@ -29,6 +38,9 @@
     "role": "Event Coordinator",
     "organization": "Leadership Camp, SMA Muhammadiyah Gombong",
     "period": "Apr – Oct 2024",
+    "year": "2024",
+    "order": 4,
+    "artifact": "runofshow",
     "description": "I planned the schedule, coordinated the organizing committees, prepared for risks, and supervised the event from preparation to the day itself."
   }
 ]

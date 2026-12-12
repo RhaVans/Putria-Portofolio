@@ -10,5 +10,14 @@ export default defineConfig({
     enabled: false
   },
   compressHTML: true,
-  site: 'https://putria.dev'
+  site: 'https://putria.dev',
+  server: {
+    allowedHosts: true
+  },
+  vite: {
+    server: {
+      host: true,
+      allowedHosts: true
+    }
+  }
 });

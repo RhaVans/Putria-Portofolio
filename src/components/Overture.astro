@@ -1,0 +1,166 @@
+---
+import strings from '../content/strings.en.json';
+---
+
+<div
+  class="overture"
+  data-overture
+  data-chapter="overture"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="overture-name"
+  transition:persist
+>
+  <div class="overture__inner">
+    <p class="overture__eyebrow">{strings.hero.eyebrow}</p>
+    <p class="overture__name" id="overture-name">
+      <span>Putria</span>
+      <span>Octavianty</span>
+    </p>
+    <p class="overture__role">{strings.overture.role}</p>
+    <button class="overture__enter" type="button" data-overture-enter>
+      <span>{strings.overture.enter}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M6 13l6 6 6-6"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="overture__foot">
+    <span class="overture__mono" aria-hidden="true">PO</span>
+    <span class="overture__place">{strings.hero.caption}</span>
+  </div>
+</div>
+
+<style>
+  .overture {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(24px, 5vw, 64px);
+    background:
+      radial-gradient(120% 90% at 78% 10%, rgb(27 58 104 / 0.55), transparent 62%),
+      radial-gradient(80% 60% at 20% 90%, rgb(111 184 230 / 0.12), transparent 65%),
+      var(--night-950);
+    color: var(--text-1);
+    overflow: hidden;
+  }
+
+  .overture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(1px 1px at 18% 22%, rgb(247 243 227 / 0.7), transparent),
+      radial-gradient(1.4px 1.4px at 74% 18%, rgb(247 243 227 / 0.6), transparent),
+      radial-gradient(1px 1px at 62% 68%, rgb(247 243 227 / 0.45), transparent),
+      radial-gradient(1.2px 1.2px at 38% 82%, rgb(247 243 227 / 0.5), transparent),
+      radial-gradient(1px 1px at 88% 56%, rgb(247 243 227 / 0.4), transparent);
+    pointer-events: none;
+  }
+
+  .overture::after {
+    content: "";
+    position: absolute;
+    width: min(70vw, 620px);
+    aspect-ratio: 1;
+    right: -10%;
+    top: -18%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(27 58 104 / 0.45), transparent 68%);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+
+  .overture__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(10px, 2vh, 18px);
+    margin-block: auto;
+  }
+
+  .overture__eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .overture__name {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(3.25rem, 11vw, 8rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.88;
+    color: var(--text-1);
+  }
+
+  .overture__role {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    color: var(--text-2);
+    max-width: 32ch;
+  }
+
+  .overture__enter {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: clamp(10px, 2vh, 20px);
+    padding: 10px 0;
+    color: var(--text-1);
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 4px;
+    text-decoration: underline;
+    text-decoration-color: rgb(247 243 227 / 0.3);
+    text-underline-offset: 0.3em;
+  }
+
+  .overture__enter svg {
+    width: 20px;
+    height: 20px;
+    transition: transform var(--duration-hover) var(--ease-ios);
+  }
+
+  .overture__enter:hover svg {
+    transform: translateY(3px);
+  }
+
+  .overture__enter:focus-visible {
+    outline: 2px solid var(--sky-400);
+    outline-offset: 6px;
+  }
+
+  .overture__foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-3);
+    font-size: 0.875rem;
+  }
+
+  .overture__mono {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgb(242 225 153 / 0.5);
+    color: var(--text-1);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .overture__place {
+    letter-spacing: 0.02em;
+  }
+</style>

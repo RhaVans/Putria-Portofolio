@@ -1,118 +1,516 @@
 ---
 import Base from '../layouts/Base.astro';
-import Footer from '../components/Footer.astro';
+import Outro from '../components/Outro.astro';
 import site from '../content/site.json';
 import strings from '../content/strings.en.json';
 
-const groupedDetails = [
-  { label: strings.about.skillsLabel, value: strings.about.skillsValue },
-  { label: strings.about.languagesLabel, value: strings.about.languagesValue },
-  { label: strings.about.educationLabel, value: strings.about.educationValue },
-  { label: strings.about.locationLabel, value: strings.about.locationValue }
-];
+const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+const fillFor = (level: string): number => levels.indexOf(level as (typeof levels)[number]) + 1;
+const experienceCount = site.stats.find((stat) => stat.label === 'Roles held')?.value ?? '4';
+const orgCount = site.stats.find((stat) => stat.label === 'Organizations')?.value ?? '2';
+const languages = site.languages.map((language) => ({
+  name: language.name,
+  badge: language.badge,
+  details: 'details' in language ? (language.details as Record<string, string>) : null,
+}));
 ---
+
 <Base
-  title={`About — ${site.name}`}
-  description={`Background, education, languages, and competencies of ${site.name}.`}
+  page="about"
+  theme="night"
+  preloadPortrait
+  title="About — Putria Octavianty"
+  description="About Putria Octavianty: education at SMA Muhammadiyah Gombong, skills in public speaking and editing, languages, and the roles she has held."
 >
-  <div class="about-page content-shell">
-    <header class="page-header">
-      <h1 class="section-h2">{strings.about.heading}</h1>
-    </header>
-
-    <!-- Bio Statement -->
-    <div class="bio-block">
-      <p class="text-body bio-text">{strings.about.bio}</p>
-    </div>
-
-    <!-- Grouped List Surface (§5.4, §6.2) -->
-    <div class="surface-grouped about-grouped-list" role="list">
-      {groupedDetails.map((item) => (
-        <div class="grouped-row" role="listitem">
-          <span class="row-label ui-label">{item.label}</span>
-          <span class="row-val text-body">{item.value}</span>
+  <section class="about-intro" data-chapter="about" data-theme="night">
+    <div class="shell about-intro__grid">
+      <div class="about-intro__copy">
+        <p class="eyebrow" data-reveal="fade">{strings.about.eyebrow}</p>
+        <h1 class="about-intro__title" data-about-title>
+          <span>Putria</span>
+          <span>Octavianty</span>
+        </h1>
+        <p class="about-intro__bio" data-about-bio>{strings.about.bio}</p>
+        <div class="about-intro__meta">
+          <span>{site.location}</span>
+          <span aria-hidden="true">·</span>
+          <span>{site.education.cohort}</span>
         </div>
-      ))}
-    </div>
+      </div>
 
-    <!-- CV Action -->
-    <div class="about-action">
-      <a href="/cv.pdf" download="Putria_Octavianty_CV.pdf" class="btn-glass glass">
-        <span>Download CV</span>
-      </a>
+      <div class="about-intro__figure">
+        <span class="about-intro__rim" aria-hidden="true"></span>
+        <div class="about-intro__arch" data-about-arch>
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/images/portrait-480.avif 480w, /images/portrait-800.avif 800w"
+              sizes="(max-width: 767px) 76vw, 34vw"
+            />
+            <source
+              type="image/webp"
+              srcset="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w"
+              sizes="(max-width: 767px) 76vw, 34vw"
+            />
+            <img
+              src="/images/portrait-800.webp"
+              alt={strings.about.altPortrait}
+              width="800"
+              height="768"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <Footer />
+  <section class="facts" data-theme="paper" data-sky-block>
+    <div class="shell facts__grid">
+      <div class="facts__head">
+        <p class="eyebrow">Details</p>
+        <p class="facts__note">The short version, from my CV.</p>
+      </div>
+
+      <div class="facts__rows">
+        <div class="fact" data-reveal="up">
+          <h2 class="fact__label">Education</h2>
+          <div class="fact__value">
+            <p class="fact__lead">{site.education.institution}</p>
+            <p>{site.education.period} · {site.education.track}</p>
+            <p class="fact__muted">{site.education.eqfLevel} · {site.education.cohort}</p>
+          </div>
+        </div>
+
+        <div class="fact" data-reveal="up">
+          <h2 class="fact__label">Skills</h2>
+          <div class="fact__value">
+            <ul class="fact__chips">
+              {site.skills.map((skill) => <li>{skill}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <div class="fact fact--languages" data-reveal="up">
+          <h2 class="fact__label">Languages</h2>
+          <div class="fact__value">
+            {languages.map((language) => (
+              <div class="lang">
+                <div class="lang__head">
+                  <span class="lang__name">{language.name}</span>
+                  <span class="lang__badge">{language.badge}</span>
+                </div>
+
+                {language.details ? (
+                  <div class="lang__skills">
+                    {Object.entries(language.details).map(([skill, level]) => (
+                      <div class="lang__skill">
+                        <span class="lang__skill-name">{skill}</span>
+                        <span class="meter" role="img" aria-label={`${skill}: ${level}`}>
+                          {levels.map((code, index) => (
+                            <span
+                              class={`meter__step${index < fillFor(level) ? ' is-on' : ''}`}
+                              data-lang-step={index < fillFor(level) ? 'on' : 'off'}
+                            />
+                          ))}
+                        </span>
+                        <span class="lang__level">{level}</span>
+                      </div>
+                    ))}
+                    <p class="lang__scale" aria-hidden="true">
+                      <span>A1</span>
+                      <span>C2</span>
+                    </p>
+                  </div>
+                ) : (
+                  <div class="lang__native">
+                    <span class="meter" role="img" aria-label={`${language.name}: ${language.badge}`}>
+                      {levels.map(() => <span class="meter__step is-on" data-lang-step="on" />)}
+                    </span>
+                    <span class="lang__scale lang__scale--inline">Mother tongue</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="fact" data-reveal="up">
+          <h2 class="fact__label">Location</h2>
+          <div class="fact__value">
+            <p class="fact__lead">{site.location}</p>
+          </div>
+        </div>
+
+        <div class="fact" data-reveal="up">
+          <h2 class="fact__label">Experience</h2>
+          <div class="fact__value">
+            <a class="fact__link" href="/work/">
+              <span>{experienceCount} roles across {orgCount} organizations</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Outro />
 </Base>
 
 <style>
-  .about-page {
-    padding-top: var(--space-7);
-    padding-bottom: var(--space-8);
+  .about-intro {
+    position: relative;
+    z-index: 1;
+    padding-block: calc(112px + env(safe-area-inset-top)) clamp(64px, 10vh, 120px);
+    background: transparent;
+  }
+
+  .about-intro__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(24px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .about-intro__copy {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
-    max-width: 820px;
+    align-items: flex-start;
+    gap: clamp(16px, 2.6vh, 26px);
   }
 
-  @media (min-width: 768px) {
-    .about-page {
-      padding-top: var(--space-9);
-      gap: var(--space-7);
-    }
-  }
-
-  .bio-block {
-    max-width: 62ch;
-  }
-
-  .bio-text {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--text-1);
-  }
-
-  /* Grouped list container (§5.4) */
-  .about-grouped-list {
+  .about-intro__title {
     display: flex;
     flex-direction: column;
-    margin-top: var(--space-2);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--ink-1);
   }
 
-  .grouped-row {
+  .about-intro__bio {
+    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+    line-height: 1.46;
+    color: var(--ink-2);
+    max-width: 40ch;
+  }
+
+  .about-intro__bio :global(.split-word) {
+    opacity: 0.2;
+  }
+
+  .about-intro__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+
+  .about-intro__figure {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 420px);
+    padding-top: 18px;
+  }
+
+  .about-intro__rim {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px 999px 22px 22px;
+    border: 1px solid rgb(242 225 153 / 0.55);
+    transform: translate(10px, -8px) scale(0.985);
+    box-shadow: 0 0 80px rgb(27 58 104 / 0.45);
+    pointer-events: none;
+  }
+
+  .about-intro__arch {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 20px 20px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 80% at 50% 10%, rgb(27 58 104 / 0.65), transparent 70%),
+      var(--night-950);
+  }
+
+  .about-intro__arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 52% 14%;
+    transform: scale(1.14) translateY(6%);
+  }
+
+  .about-intro__arch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgb(15 15 38 / 0.55));
+    pointer-events: none;
+  }
+
+  .facts {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(88px, 13vh, 150px);
+    background: var(--paper-50);
+    color: #191939;
+  }
+
+  .facts__grid {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 72px);
+  }
+
+  .facts__head {
+    position: sticky;
+    top: 112px;
+    align-self: start;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-4) var(--space-5);
-    border-bottom: 1px solid var(--hairline);
+    gap: 14px;
   }
 
-  .grouped-row:last-child {
-    border-bottom: none;
+  .facts__head .eyebrow {
+    color: rgb(25 25 57 / 0.72);
   }
 
-  @media (min-width: 768px) {
-    .grouped-row {
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      align-items: baseline;
-      gap: var(--space-5);
-      padding: var(--space-5) var(--space-6);
-    }
+  .facts__note {
+    font-size: 0.9375rem;
+    color: rgb(25 25 57 / 0.66);
+    max-width: 20ch;
   }
 
-  .row-label {
-    color: var(--sky-400);
+  .facts__rows {
+    display: flex;
+    flex-direction: column;
   }
 
-  .row-val {
-    color: var(--text-1);
+  .fact {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 40px);
+    padding-block: clamp(24px, 4vh, 40px);
+    border-top: 1px solid rgb(25 25 57 / 0.14);
   }
 
-  .about-action {
+  .fact:last-child {
+    border-bottom: 1px solid rgb(25 25 57 / 0.14);
+  }
+
+  .fact__label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(25 25 57 / 0.72);
+    padding-top: 4px;
+  }
+
+  .fact__value {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: rgb(25 25 57 / 0.76);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .fact__lead {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    color: #191939;
+    font-weight: 500;
+  }
+
+  .fact__muted {
+    color: rgb(25 25 57 / 0.72);
+    font-size: 0.9375rem;
+  }
+
+  .fact__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fact__chips li {
+    padding: 8px 14px;
+    border-radius: var(--radius-capsule);
+    border: 1px solid rgb(25 25 57 / 0.16);
+    background: rgb(25 25 57 / 0.03);
+    font-size: 0.9375rem;
+    color: #191939;
+  }
+
+  .fact__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 1.0625rem;
+    color: #191939;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(25 25 57 / 0.24);
+    width: fit-content;
+  }
+
+  .fact__link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .fact__link:hover {
+    border-color: #191939;
+  }
+
+  .lang {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-block: 6px;
+  }
+
+  .lang + .lang {
+    border-top: 1px dashed rgb(25 25 57 / 0.12);
+    padding-top: 18px;
+    margin-top: 8px;
+  }
+
+  .lang__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lang__name {
+    font-size: 1.0625rem;
+    color: #191939;
+    font-weight: 500;
+  }
+
+  .lang__badge {
+    font-size: 0.8125rem;
+    color: rgb(25 25 57 / 0.72);
+    letter-spacing: 0.02em;
+  }
+
+  .lang__skills {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .lang__skill {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.875rem;
+    color: rgb(25 25 57 / 0.7);
+  }
+
+  .lang__skill-name {
+    text-transform: capitalize;
+  }
+
+  .lang__level {
+    font-size: 0.8125rem;
+    color: #191939;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .meter {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    height: 6px;
+  }
+
+  .meter__step {
+    display: block;
+    height: 6px;
+    border-radius: 2px;
+    background: rgb(25 25 57 / 0.12);
+  }
+
+  .meter__step.is-on {
+    background: linear-gradient(90deg, #1B3A68, #6FB8E6);
+    transform-origin: left center;
+  }
+
+  .lang__scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    color: rgb(25 25 57 / 0.72);
+    margin-left: calc(84px + 12px);
+    margin-right: calc(30px + 12px);
+  }
+
+  .lang__native {
     display: flex;
     align-items: center;
-    margin-top: var(--space-3);
+    gap: 14px;
+    max-width: 320px;
+  }
+
+  .lang__scale--inline {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .about-intro__grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .about-intro__figure {
+      order: -1;
+      width: min(72%, 320px);
+    }
+
+    .about-intro {
+      padding-top: calc(92px + env(safe-area-inset-top));
+    }
+
+    .facts__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .facts__head {
+      position: static;
+    }
+
+    .fact {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .lang__skill {
+      grid-template-columns: 72px minmax(0, 1fr) 26px;
+      gap: 8px;
+      font-size: 0.8125rem;
+    }
+
+    .lang__scale {
+      margin-left: calc(72px + 8px);
+      margin-right: calc(26px + 8px);
+    }
   }
 </style>

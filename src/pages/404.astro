@@ -1,36 +1,80 @@
 ---
 import Base from '../layouts/Base.astro';
-import site from '../content/site.json';
+import Crescent from '../components/Crescent.astro';
 import strings from '../content/strings.en.json';
 ---
-<Base title={`Page Not Found — ${site.name}`}>
-  <div class="not-found-page content-shell">
-    <div class="not-found-content">
-      <h1 class="section-h2 not-found-title">{strings.notFound.heading}</h1>
-      <a href="/" class="btn-primary">
-        <span>{strings.notFound.backHome}</span>
-      </a>
+
+<Base page="notfound" theme="night" title="Page not found — Putria Octavianty">
+  <section class="nf" data-chapter="notfound" data-theme="night">
+    <div class="shell nf__inner">
+      <p class="nf__code" data-reveal="fade">404</p>
+      <h1 class="nf__title" data-nf-title>{strings.notFound.heading}</h1>
+      <p class="nf__line" data-reveal="up">{strings.notFound.line}</p>
+      <a class="btn btn--primary nf__home" href="/" data-reveal="up">{strings.notFound.backHome}</a>
+      <Crescent className="nf__crescent" size={240} />
     </div>
-  </div>
+  </section>
 </Base>
 
 <style>
-  .not-found-page {
+  .nf {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
     display: flex;
     align-items: center;
-    justify-content: center;
-    min-height: calc(100svh - 200px);
-    text-align: center;
+    padding-block: calc(120px + env(safe-area-inset-top)) 64px;
+    overflow: clip;
   }
 
-  .not-found-content {
+  .nf__inner {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: var(--space-6);
+    align-items: flex-start;
+    gap: 18px;
+    width: 100%;
   }
 
-  .not-found-title {
-    color: var(--text-1);
+  .nf__code {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    color: var(--ink-3);
+  }
+
+  .nf__title {
+    font-size: clamp(2.75rem, 8vw, 6rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: var(--ink-1);
+    max-width: 16ch;
+  }
+
+  .nf__line {
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    color: var(--ink-2);
+    max-width: 34ch;
+  }
+
+  .nf__home {
+    margin-top: 10px;
+  }
+
+  .nf :global(.nf__crescent) {
+    position: absolute;
+    right: clamp(-30px, 4vw, 60px);
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.9;
+    z-index: -1;
+  }
+
+  @media (max-width: 767px) {
+    .nf :global(.nf__crescent) {
+      width: 140px;
+      top: 6%;
+      right: -40px;
+    }
   }
 </style>

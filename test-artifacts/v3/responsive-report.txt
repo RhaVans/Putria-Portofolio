@@ -1,0 +1,44 @@
+M4 server running on port 3461
+┌─────────┬──────────────────────────────┬─────────────────────────────────────┬────────────────┬──────────┬──────────┬───────────┐
+│ (index) │ viewport                     │ route                               │ overflow       │ docWidth │ winWidth │ offending │
+├─────────┼──────────────────────────────┼─────────────────────────────────────┼────────────────┼──────────┼──────────┼───────────┤
+│ 0       │ '320px (minimum)'            │ '/'                                 │ 'PASS (Clean)' │ 320      │ 320      │ []        │
+│ 1       │ '320px (minimum)'            │ '/about'                            │ 'PASS (Clean)' │ 320      │ 320      │ []        │
+│ 2       │ '320px (minimum)'            │ '/work'                             │ 'PASS (Clean)' │ 320      │ 320      │ []        │
+│ 3       │ '320px (minimum)'            │ '/work/leadership-camp-coordinator' │ 'PASS (Clean)' │ 320      │ 320      │ []        │
+│ 4       │ '320px (minimum)'            │ '/contact'                          │ 'PASS (Clean)' │ 320      │ 320      │ []        │
+│ 5       │ '360x800 (baseline Android)' │ '/'                                 │ 'PASS (Clean)' │ 360      │ 360      │ []        │
+│ 6       │ '360x800 (baseline Android)' │ '/about'                            │ 'PASS (Clean)' │ 360      │ 360      │ []        │
+│ 7       │ '360x800 (baseline Android)' │ '/work'                             │ 'PASS (Clean)' │ 360      │ 360      │ []        │
+│ 8       │ '360x800 (baseline Android)' │ '/work/leadership-camp-coordinator' │ 'PASS (Clean)' │ 360      │ 360      │ []        │
+│ 9       │ '360x800 (baseline Android)' │ '/contact'                          │ 'PASS (Clean)' │ 360      │ 360      │ []        │
+│ 10      │ '390x844 (standard mobile)'  │ '/'                                 │ 'PASS (Clean)' │ 390      │ 390      │ []        │
+│ 11      │ '390x844 (standard mobile)'  │ '/about'                            │ 'PASS (Clean)' │ 390      │ 390      │ []        │
+│ 12      │ '390x844 (standard mobile)'  │ '/work'                             │ 'PASS (Clean)' │ 390      │ 390      │ []        │
+│ 13      │ '390x844 (standard mobile)'  │ '/work/leadership-camp-coordinator' │ 'PASS (Clean)' │ 390      │ 390      │ []        │
+│ 14      │ '390x844 (standard mobile)'  │ '/contact'                          │ 'PASS (Clean)' │ 390      │ 390      │ []        │
+│ 15      │ '412x915 (large Android)'    │ '/'                                 │ 'PASS (Clean)' │ 412      │ 412      │ []        │
+│ 16      │ '412x915 (large Android)'    │ '/about'                            │ 'PASS (Clean)' │ 412      │ 412      │ []        │
+│ 17      │ '412x915 (large Android)'    │ '/work'                             │ 'PASS (Clean)' │ 412      │ 412      │ []        │
+│ 18      │ '412x915 (large Android)'    │ '/work/leadership-camp-coordinator' │ 'PASS (Clean)' │ 412      │ 412      │ []        │
+│ 19      │ '412x915 (large Android)'    │ '/contact'                          │ 'PASS (Clean)' │ 412      │ 412      │ []        │
+│ 20      │ '768px (tablet)'             │ '/'                                 │ 'PASS (Clean)' │ 768      │ 768      │ []        │
+│ 21      │ '768px (tablet)'             │ '/about'                            │ 'PASS (Clean)' │ 768      │ 768      │ []        │
+│ 22      │ '768px (tablet)'             │ '/work'                             │ 'PASS (Clean)' │ 768      │ 768      │ []        │
+│ 23      │ '768px (tablet)'             │ '/work/leadership-camp-coordinator' │ 'PASS (Clean)' │ 768      │ 768      │ []        │
+│ 24      │ '768px (tablet)'             │ '/contact'                          │ 'PASS (Clean)' │ 768      │ 768      │ []        │
+│ 25      │ '1024px (small desktop)'     │ '/'                                 │ 'PASS (Clean)' │ 1024     │ 1024     │ []        │
+│ 26      │ '1024px (small desktop)'     │ '/about'                            │ 'PASS (Clean)' │ 1024     │ 1024     │ []        │
+│ 27      │ '1024px (small desktop)'     │ '/work'                             │ 'PASS (Clean)' │ 1024     │ 1024     │ []        │
+│ 28      │ '1024px (small desktop)'     │ '/work/leadership-camp-coordinator' │ 'PASS (Clean)' │ 1024     │ 1024     │ []        │
+│ 29      │ '1024px (small desktop)'     │ '/contact'                          │ 'PASS (Clean)' │ 1024     │ 1024     │ []        │
+│ 30      │ '1440px (desktop standard)'  │ '/'                                 │ 'PASS (Clean)' │ 1440     │ 1440     │ []        │
+│ 31      │ '1440px (desktop standard)'  │ '/about'                            │ 'PASS (Clean)' │ 1440     │ 1440     │ []        │
+│ 32      │ '1440px (desktop standard)'  │ '/work'                             │ 'PASS (Clean)' │ 1440     │ 1440     │ []        │
+│ 33      │ '1440px (desktop standard)'  │ '/work/leadership-camp-coordinator' │ 'PASS (Clean)' │ 1440     │ 1440     │ []        │
+│ 34      │ '1440px (desktop standard)'  │ '/contact'                          │ 'PASS (Clean)' │ 1440     │ 1440     │ []        │
+└─────────┴──────────────────────────────┴─────────────────────────────────────┴────────────────┴──────────┴──────────┴───────────┘
+Tap target check on 360px:
+Small targets found: []
+Backdrop filter surfaces visible on mobile viewport: 4 (Target: <= 5) -> PASS
+Overall responsive overflow status: ALL PASS

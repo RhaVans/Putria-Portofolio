@@ -1,28 +1,57 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Footer from '../../components/Footer.astro';
-import WorkRows from '../../components/WorkRows.astro';
-import site from '../../content/site.json';
+import WorkBento from '../../components/WorkBento.astro';
+import Outro from '../../components/Outro.astro';
+import strings from '../../content/strings.en.json';
 ---
-<Base
-  title={`Work — ${site.name}`}
-  description={`Documented leadership, editorial, and organizational projects led by ${site.name}.`}
->
-  <div class="work-index-page">
-    <WorkRows showAllLink={false} />
-  </div>
 
-  <Footer />
+<Base
+  page="work"
+  theme="paper"
+  title="Work — Putria Octavianty"
+  description="Four projects by Putria Octavianty: an organic watermelon rind shampoo, a science textbook, a student organization treasury, and a leadership camp."
+>
+  <header class="work-hero" data-theme="paper">
+    <div class="shell">
+      <p class="eyebrow" data-reveal="fade">{strings.work.heading}</p>
+      <h1 class="work-hero__title" data-reveal="mask">Work</h1>
+      <p class="work-hero__intro" data-reveal="up">{strings.work.intro}</p>
+    </div>
+  </header>
+
+  <h2 class="sr-only">Projects</h2>
+  <WorkBento heading={false} allLink={false} />
+
+  <Outro />
 </Base>
 
 <style>
-  .work-index-page {
-    padding-top: var(--space-4);
+  .work-hero {
+    position: relative;
+    z-index: 1;
+    background: var(--paper-50);
+    color: #191939;
+    padding-top: calc(128px + env(safe-area-inset-top));
+    padding-bottom: clamp(32px, 6vh, 56px);
   }
 
-  @media (min-width: 768px) {
-    .work-index-page {
-      padding-top: var(--space-6);
-    }
+  .work-hero .eyebrow {
+    color: rgb(25 25 57 / 0.72);
+  }
+
+  .work-hero__title {
+    font-size: clamp(4rem, 14vw, 10rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 0.86;
+    color: #191939;
+    margin-top: 20px;
+  }
+
+  .work-hero__intro {
+    margin-top: 18px;
+    font-size: clamp(1rem, 1.5vw, 1.1875rem);
+    color: rgb(25 25 57 / 0.66);
+    max-width: 40ch;
   }
 </style>

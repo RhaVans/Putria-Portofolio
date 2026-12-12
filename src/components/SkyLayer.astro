@@ -1,0 +1,8 @@
+---
+// One fixed sky layer for the whole site. Persisted across ClientRouter swaps.
+// The CSS fallback paints before any JS and stays when WebGL is off (§8.5).
+---
+<div class="sky" data-sky aria-hidden="true" transition:persist transition:name="sky">
+  <div class="sky__fallback"></div>
+  <canvas class="sky__canvas" data-sky-canvas width="1280" height="800"></canvas>
+</div>
